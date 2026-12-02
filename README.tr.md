@@ -8,11 +8,12 @@ Bu repoda kaynak kod yoktur, yalnızca InsurUp'ın yayın hattının yayımladı
 
 ### Windows
 
-Windows Server 2019 ya da Windows 10 1809 ve üstü gerekir; yönetici olarak açılmış bir PowerShell'de çalıştırın.
+Windows Server 2019 ya da Windows 10 1809 ve üstü gerekir; yönetici olarak açılmış bir PowerShell'de çalıştırın. Üçüncü komut, InsurUp'a girilecek eşleştirme kodunu gösterir.
 
 ```powershell
 Invoke-WebRequest https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/install.ps1 -OutFile install.ps1
 powershell -ExecutionPolicy Bypass -File .\install.ps1
+& "C:\Program Files\InsurGateway Tunnel\current\igw-tunnel.exe" status
 ```
 
 > [!NOTE]

@@ -10,11 +10,12 @@ This repository holds no source code, only the signed InsurGateway Tunnel servic
 
 ### Windows
 
-Needs Windows Server 2019 or Windows 10 1809 or later, in a PowerShell opened as administrator.
+Needs Windows Server 2019 or Windows 10 1809 or later, in a PowerShell opened as administrator. The third command shows the pairing code to enter in InsurUp.
 
 ```powershell
 Invoke-WebRequest https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/install.ps1 -OutFile install.ps1
 powershell -ExecutionPolicy Bypass -File .\install.ps1
+& "C:\Program Files\InsurGateway Tunnel\current\igw-tunnel.exe" status
 ```
 
 > [!NOTE]
