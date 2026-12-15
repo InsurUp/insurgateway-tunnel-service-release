@@ -4,31 +4,37 @@
 
 # InsurGateway Tunnel `Stable`
 
-InsurGateway Tunnel, acentenin bilgisayarlarını InsurUp'a bağlar. Bu repoda kaynak kod yoktur, yalnızca imzalı yayın dosyaları bulunur: servis (Windows, Linux, macOS) ve masaüstü uygulaması (Windows, macOS, Linux). Bütün dosyalar [son sürümde](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest).
+InsurGateway Tunnel, acentenin bilgisayarlarını InsurUp'a bağlar. Bu repoda kaynak kod yoktur, yalnızca imzalı yayın dosyaları bulunur: servis (Windows, Linux, macOS) ve arayüz, yani tepsi simgesi ve penceresi olan masaüstü uygulaması (Windows, macOS, Linux). Bütün dosyalar [son sürümde](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest). Aşağıdaki her rozet, dosyayı son sürümden indirir.
 
-## Hangi dosyayı indirmeliyim?
+Kurulumdan sonra Tunnel'ı eşleştirin: gösterdiği eşleştirme kodunu InsurUp'a girin. Arayüz kodu penceresinde gösterir. Sunucuda kodu aşağıdaki `status` komutu gösterir.
 
-| Nereye kuruyorsunuz | Ne kurulur | İndir |
-| --- | --- | --- |
-| Kullanıcıların çalıştığı bir Windows bilgisayar | Servis ve masaüstü uygulaması (tepsi simgesi ve pencere), bütün kullanıcılar için. Yönetici gerekir. | [`igw-tunnel-win-x64-Setup.exe`](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/igw-tunnel-win-x64-Setup.exe) |
-| Yönetici olmadan bir Windows bilgisayar | Yalnızca masaüstü uygulaması, tek kullanıcı için. Servis yok. | [`igw-tunnel-user-win-x64-Setup.exe`](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/igw-tunnel-user-win-x64-Setup.exe) |
-| Bir Windows sunucu | Yalnızca servis, tepsi simgesi ve pencere olmadan. Yönetici gerekir. | [`install.ps1`](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/install.ps1) (önerilen) ya da [`igw-tunnel-server-win-x64-Setup.exe`](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/igw-tunnel-server-win-x64-Setup.exe) |
-| Bir Linux sunucu (x64 ya da arm64) | Servis, systemd servisi olarak. root gerekir. | [`install.sh`](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/install.sh) |
-| Kullanıcıların çalıştığı bir Linux bilgisayar (x64) | Masaüstü uygulaması. | [`InsurGateway.Tunnel-linux-x64.AppImage`](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/InsurGateway.Tunnel-linux-x64.AppImage) |
-| Apple işlemcili bir Mac (M1 ve sonrası) | Masaüstü uygulaması. | [`.pkg` kurulum dosyası](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/InsurGateway.Tunnel-osx-arm64-Setup.pkg) ya da [taşınabilir `.zip`](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/InsurGateway.Tunnel-osx-arm64-Portable.zip) |
-| Intel işlemcili bir Mac | Masaüstü uygulaması. | [`.pkg` kurulum dosyası](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/InsurGateway.Tunnel-osx-x64-Setup.pkg) ya da [taşınabilir `.zip`](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/InsurGateway.Tunnel-osx-x64-Portable.zip) |
+## Windows
 
-Kurulumdan sonra Tunnel'ı eşleştirin: gösterdiği eşleştirme kodunu InsurUp'a girin. Masaüstü uygulaması kodu penceresinde gösterir. Sunucuda kodu aşağıdaki komutlar gösterir.
+Windows Server 2019 ya da Windows 10 1809 ve sonrası gerekir. Dosyalar henüz kod imzalı değil, bu yüzden Windows SmartScreen uyarı gösterebilir.
 
-## Kurulum
+### Servis ve arayüz kurulum sihirbazı (sistem geneli)
 
-### Windows
+Kullanıcıların çalıştığı bir bilgisayar için. Servisi ve arayüzü bütün kullanıcılar için kurar. Yönetici gerekir. Kurulumdan sonra servis eşleşmemiş olarak başlar: arayüzün penceresinden eşleştirin.
 
-Windows Server 2019 ya da Windows 10 1809 ve sonrası gerekir.
+[![igw-tunnel-win-x64-Setup.exe](https://img.shields.io/github/v/release/InsurUp/insurgateway-tunnel-service-release?label=igw-tunnel-win-x64-Setup.exe&color=blue)](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/igw-tunnel-win-x64-Setup.exe)
 
-**Setup ile.** Tablodaki Setup dosyasını çalıştırın. Makine geneli Setup'tan sonra servis eşleşmemiş olarak başlar: kurulumun hemen ardından servisin penceresinden eşleştirin.
+### Arayüz kurulum sihirbazı (kullanıcı başına)
 
-**Sunucu, `install.ps1` ile.** Yönetici olarak açılmış bir PowerShell'de. Betik `igw-tunnel-server-win-x64-Setup.exe`'yi ve `.sha256` dosyasını aynı sürümden indirir, denetler ve çalıştırır. Üçüncü komut eşleştirme kodunu gösterir.
+Yalnızca arayüzü, tek kullanıcı için kurar. Yönetici gerekmez ve servis kurmaz.
+
+[![igw-tunnel-user-win-x64-Setup.exe](https://img.shields.io/github/v/release/InsurUp/insurgateway-tunnel-service-release?label=igw-tunnel-user-win-x64-Setup.exe&color=blue)](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/igw-tunnel-user-win-x64-Setup.exe)
+
+### Servis kurulum sihirbazı
+
+Sunucu için. Yalnızca servisi kurar, arayüz yoktur. Yönetici gerekir. Eşleştirme kodunu [Servis kurulum betiği](#servis-kurulum-betiği) bölümündeki `status` komutu gösterir.
+
+[![igw-tunnel-server-win-x64-Setup.exe](https://img.shields.io/github/v/release/InsurUp/insurgateway-tunnel-service-release?label=igw-tunnel-server-win-x64-Setup.exe&color=blue)](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/igw-tunnel-server-win-x64-Setup.exe)
+
+### Servis kurulum betiği
+
+Sunucu için. Servis kurulum sihirbazı gibi yalnızca servisi kurar. Betik sihirbazı ve `.sha256` dosyasını aynı sürümden indirir, denetler ve çalıştırır. Komutları yönetici olarak açılmış bir PowerShell'de çalıştırın. Üçüncü komut eşleştirme kodunu gösterir.
+
+[![install.ps1](https://img.shields.io/github/v/release/InsurUp/insurgateway-tunnel-service-release?label=install.ps1&color=blue)](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/install.ps1)
 
 ```powershell
 Invoke-WebRequest https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/install.ps1 -OutFile install.ps1
@@ -36,74 +42,110 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 & "C:\Program Files\InsurGateway Tunnel\current\igw-tunnel.exe" status
 ```
 
-**Sunucu, Setup olmadan.** Sunucuda bir Setup programı çalışamıyorsa ya da sunucunun kurulum sırasında internet erişimi yoksa bunu kullanın. [`igw-tunnel-win-x64.zip`](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/igw-tunnel-win-x64.zip) ve [`.sha256`](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/igw-tunnel-win-x64.zip.sha256) dosyasını `install.ps1` ile aynı klasöre koyun:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1 -Direct -Zip .\igw-tunnel-win-x64.zip
-```
-
-`install.ps1`'in kurduğu servisi **kaldırmak** için (`-Direct` ile kurduysanız `-Direct` ekleyin):
+Servisi kaldırmak için:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Uninstall
 ```
 
-Dosyalar henüz kod imzalı değil, bu yüzden Windows SmartScreen uyarı gösterebilir.
+### Servis kurulum betiği, sihirbaz olmadan
 
-### Linux
+Kurulum sihirbazının çalışamadığı ya da kurulum sırasında internet erişimi olmayan bir sunucu için. Betik servisi zip'ten kendisi kurar. `install.ps1`'i, zip'i ve `.sha256` dosyasını aynı klasöre koyun:
 
-Servis için systemd 239 ve sonrası, `curl`, `tar` ve `openssl` gerekir. RHEL 8 ve sonrası, Ubuntu 22.04 ve sonrası ve Debian 13'te çalışır. Alpine (musl) için derleme yoktur. Betik x64 ya da arm64 arşivini kendisi seçer. İkinci komut eşleştirme kodunu gösterir.
+[![igw-tunnel-win-x64.zip](https://img.shields.io/github/v/release/InsurUp/insurgateway-tunnel-service-release?label=igw-tunnel-win-x64.zip&color=blue)](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/igw-tunnel-win-x64.zip)
+[![igw-tunnel-win-x64.zip.sha256](https://img.shields.io/github/v/release/InsurUp/insurgateway-tunnel-service-release?label=igw-tunnel-win-x64.zip.sha256&color=blue)](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/igw-tunnel-win-x64.zip.sha256)
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Direct -Zip .\igw-tunnel-win-x64.zip
+```
+
+Servisi kaldırmak için:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Uninstall -Direct
+```
+
+## Linux
+
+Servis için systemd 239 ve sonrası, `curl`, `tar` ve `openssl` gerekir. RHEL 8 ve sonrası, Ubuntu 22.04 ve sonrası ve Debian 13'te, x64 ve arm64 üzerinde çalışır. Alpine (musl) için derleme yoktur.
+
+### Servis kurulum betiği
+
+Sunucu için. Servisi systemd servisi olarak kurar ve x64 ya da arm64 arşivini kendisi seçer. root gerekir. İkinci komut eşleştirme kodunu gösterir.
+
+[![install.sh](https://img.shields.io/github/v/release/InsurUp/insurgateway-tunnel-service-release?label=install.sh&color=blue)](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/install.sh)
 
 ```sh
 curl -fsSL https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/install.sh | sudo bash
 sudo /opt/insurgateway-tunnel/current/igw-tunnel status
 ```
 
-**Kurulum sırasında internet erişimi yoksa.** `install.sh`'yi, sunucuya uygun arşivi ([x64](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/igw-tunnel-linux-x64.tar.gz) ya da [arm64](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/igw-tunnel-linux-arm64.tar.gz)) ve arşivin `.sha256` ve `.sig` dosyalarını indirip aynı klasöre koyun:
-
-```sh
-sudo bash ./install.sh --archive igw-tunnel-linux-x64.tar.gz
-```
-
-**Kaldırmak** için (önce betiği indirin):
+Servisi kaldırmak için (önce betiği indirin):
 
 ```sh
 curl -fsSL https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/install.sh -o install.sh
 sudo bash ./install.sh --uninstall
 ```
 
-### macOS
+### Servis kurulum betiği, internet erişimi olmadan
 
-Masaüstü uygulaması: tablodaki `.pkg` dosyasını açın ya da taşınabilir `.zip`'i açın.
+`install.sh`'yi, sunucuya uygun arşivi ve arşivin `.sha256` ve `.sig` dosyalarını aynı klasöre koyun. Betik kurmadan önce imzayı denetler.
 
-Servisin macOS'ta kurulum programı yoktur. Sürümde yalnızca arşivleri bulunur: [`igw-tunnel-osx-arm64.tar.gz`](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/igw-tunnel-osx-arm64.tar.gz) ve [`igw-tunnel-osx-x64.tar.gz`](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/igw-tunnel-osx-x64.tar.gz). Her arşivde program ve bir launchd dosyası vardır. Program henüz imzalı değil: tarayıcıyla indirildikten sonra macOS, karantina kaldırılana kadar (`xattr -d com.apple.quarantine igw-tunnel`) açmayı reddedebilir.
+[![igw-tunnel-linux-x64.tar.gz](https://img.shields.io/github/v/release/InsurUp/insurgateway-tunnel-service-release?label=igw-tunnel-linux-x64.tar.gz&color=blue)](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/igw-tunnel-linux-x64.tar.gz)
+[![.sha256](https://img.shields.io/github/v/release/InsurUp/insurgateway-tunnel-service-release?label=.sha256&color=blue)](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/igw-tunnel-linux-x64.tar.gz.sha256)
+[![.sig](https://img.shields.io/github/v/release/InsurUp/insurgateway-tunnel-service-release?label=.sig&color=blue)](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/igw-tunnel-linux-x64.tar.gz.sig)
 
-## Bir sürümdeki bütün dosyalar
+[![igw-tunnel-linux-arm64.tar.gz](https://img.shields.io/github/v/release/InsurUp/insurgateway-tunnel-service-release?label=igw-tunnel-linux-arm64.tar.gz&color=blue)](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/igw-tunnel-linux-arm64.tar.gz)
+[![.sha256](https://img.shields.io/github/v/release/InsurUp/insurgateway-tunnel-service-release?label=.sha256&color=blue)](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/igw-tunnel-linux-arm64.tar.gz.sha256)
+[![.sig](https://img.shields.io/github/v/release/InsurUp/insurgateway-tunnel-service-release?label=.sig&color=blue)](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/igw-tunnel-linux-arm64.tar.gz.sig)
 
-Yalnızca yukarıdaki tablodaki dosyaları indirirsiniz. Diğer dosyalar güncelleyici ve bütünlük denetimi içindir.
+```sh
+sudo bash ./install.sh --archive igw-tunnel-linux-x64.tar.gz
+```
 
-| Dosya | Nedir |
-| --- | --- |
-| `igw-tunnel-win-x64-Setup.exe` | Windows: servis ve masaüstü uygulaması, bütün kullanıcılar için |
-| `igw-tunnel-user-win-x64-Setup.exe` | Windows: yalnızca masaüstü uygulaması, tek kullanıcı için |
-| `igw-tunnel-server-win-x64-Setup.exe` | Windows: yalnızca servis. `install.ps1` bunu indirir. |
-| `install.ps1` | Windows: servisi kurar ya da kaldırır |
-| `igw-tunnel-win-x64.zip` | Windows: servisin dosyaları, `install.ps1 -Direct` için. Servisin güncelleme paketi de budur. |
-| `igw-tunnel-machine-win-x64.zip` | Windows: makine geneli kurulumun (servis ve masaüstü uygulaması) güncelleme paketi |
-| `igw-tunnel-desktop-win-x64.zip` | Windows: kullanıcı başına kurulan masaüstü uygulamasının güncelleme paketi |
-| `install.sh` | Linux: servisi kurar ya da kaldırır |
-| `igw-tunnel-linux-x64.tar.gz`, `igw-tunnel-linux-arm64.tar.gz` | Linux: servisin dosyaları, `install.sh --archive` için. Servisin güncelleme paketleri de bunlardır. |
-| `InsurGateway.Tunnel-linux-x64.AppImage` | Linux: masaüstü uygulaması |
-| `igw-tunnel-osx-arm64.tar.gz`, `igw-tunnel-osx-x64.tar.gz` | macOS: servisin dosyaları |
-| `InsurGateway.Tunnel-osx-<arm64\|x64>-Setup.pkg` | macOS: masaüstü uygulamasının kurulum dosyası |
-| `InsurGateway.Tunnel-osx-<arm64\|x64>-Portable.zip` | macOS: kurulum programı olmadan masaüstü uygulaması |
-| `InsurGateway.Tunnel-<sürüm>-<platform>-full.nupkg`, `RELEASES-*`, `releases.*.json`, `assets.*.json` | macOS ve Linux: masaüstü uygulamasının güncelleme dosyaları |
-| `*.sha256` | Aynı adlı dosyanın SHA-256 değeri |
-| `*.sig` | Aynı adlı dosyanın imzası, güncelleyici bunu denetler |
+### Arayüz (AppImage)
+
+Kullanıcıların çalıştığı bir bilgisayar için, yalnızca x64.
+
+[![InsurGateway.Tunnel-linux-x64.AppImage](https://img.shields.io/github/v/release/InsurUp/insurgateway-tunnel-service-release?label=InsurGateway.Tunnel-linux-x64.AppImage&color=blue)](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/InsurGateway.Tunnel-linux-x64.AppImage)
+
+## macOS
+
+`arm64` Apple işlemcili (M1 ve sonrası) Mac için, `x64` Intel işlemcili Mac içindir.
+
+### Arayüz kurulum dosyası (.pkg)
+
+[![InsurGateway.Tunnel-osx-arm64-Setup.pkg](https://img.shields.io/github/v/release/InsurUp/insurgateway-tunnel-service-release?label=InsurGateway.Tunnel-osx-arm64-Setup.pkg&color=blue)](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/InsurGateway.Tunnel-osx-arm64-Setup.pkg)
+[![InsurGateway.Tunnel-osx-x64-Setup.pkg](https://img.shields.io/github/v/release/InsurUp/insurgateway-tunnel-service-release?label=InsurGateway.Tunnel-osx-x64-Setup.pkg&color=blue)](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/InsurGateway.Tunnel-osx-x64-Setup.pkg)
+
+### Arayüz, taşınabilir (.zip)
+
+Kurulum programı olmadan arayüz: zip'i açın ve uygulamayı açın.
+
+[![InsurGateway.Tunnel-osx-arm64-Portable.zip](https://img.shields.io/github/v/release/InsurUp/insurgateway-tunnel-service-release?label=InsurGateway.Tunnel-osx-arm64-Portable.zip&color=blue)](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/InsurGateway.Tunnel-osx-arm64-Portable.zip)
+[![InsurGateway.Tunnel-osx-x64-Portable.zip](https://img.shields.io/github/v/release/InsurUp/insurgateway-tunnel-service-release?label=InsurGateway.Tunnel-osx-x64-Portable.zip&color=blue)](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/InsurGateway.Tunnel-osx-x64-Portable.zip)
+
+### Servis arşivi
+
+Servisin macOS'ta kurulum programı yoktur. Her arşivde program ve bir launchd dosyası vardır. Program henüz imzalı değil: tarayıcıyla indirildikten sonra macOS, karantina kaldırılana kadar (`xattr -d com.apple.quarantine igw-tunnel`) açmayı reddedebilir.
+
+[![igw-tunnel-osx-arm64.tar.gz](https://img.shields.io/github/v/release/InsurUp/insurgateway-tunnel-service-release?label=igw-tunnel-osx-arm64.tar.gz&color=blue)](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/igw-tunnel-osx-arm64.tar.gz)
+[![igw-tunnel-osx-x64.tar.gz](https://img.shields.io/github/v/release/InsurUp/insurgateway-tunnel-service-release?label=igw-tunnel-osx-x64.tar.gz&color=blue)](https://github.com/InsurUp/insurgateway-tunnel-service-release/releases/latest/download/igw-tunnel-osx-x64.tar.gz)
+
+## Sürümdeki diğer dosyalar
+
+Bunları elle indirmezsiniz. Güncelleyici ve bütünlük denetimi kullanır.
+
+- `igw-tunnel-machine-win-x64.zip`: Windows'ta sistem geneli kurulumun (servis ve arayüz) güncelleme paketi.
+- `igw-tunnel-desktop-win-x64.zip`: Windows'ta kullanıcı başına kurulan arayüzün güncelleme paketi.
+- `igw-tunnel-win-x64.zip`, `igw-tunnel-linux-*.tar.gz`: aynı zamanda servisin güncelleme paketleri.
+- `InsurGateway.Tunnel-<sürüm>-<platform>-full.nupkg`, `RELEASES-*`, `releases.*.json`, `assets.*.json`: macOS ve Linux arayüzünün güncelleme dosyaları.
+- `*.sha256`: aynı adlı dosyanın SHA-256 değeri.
+- `*.sig`: aynı adlı dosyanın imzası, güncelleyici bunu denetler.
 
 ## Güncellemeler
 
-Kurulu servisler kendilerini buradaki son sürümden günceller (Windows ve Linux). Masaüstü uygulaması da kendini buradan günceller: Windows'ta kullanıcı başına kurulum kendi güncelleyicisiyle, macOS ve Linux'ta Velopack ile. Windows'ta makine geneli kurulum, servis ve uygulama birlikte, tek parça güncellenir.
+Kurulu servisler kendilerini buradaki son sürümden günceller (Windows ve Linux). Arayüz de kendini buradan günceller: Windows'ta kullanıcı başına kurulum kendi güncelleyicisiyle, macOS ve Linux'ta Velopack ile. Windows'ta sistem geneli kurulum, servis ve arayüz birlikte, tek parça güncellenir.
 
 Bu sürümlerden önce kurulmuş bir uygulama (0.3.x sürümü, `%LocalAppData%\InsurGateway.Tunnel` içinde) kendini bunlara güncellemez. Kullanıcı başına `igw-tunnel-user-win-x64-Setup.exe`'yi aynı kullanıcıyla bir kez çalıştırın: eski kopyayı kaldırır ve uygulama eşleşmiş kalır.
 
